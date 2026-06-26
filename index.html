@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>EcoTrack - Food Waste Tracker</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#141b2b",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "surface-variant": "#e1e2e4",
+                        "surface": "#f8f9fb",
+                        "outline": "#6d7b6c",
+                        "tertiary": "#9d4300",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-secondary-fixed-variant": "#404758",
+                        "on-primary-container": "#004b1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3d4a3d",
+                        "primary-container": "#22c55e",
+                        "on-tertiary-container": "#6d2d00",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#6bff8f",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container": "#edeef0",
+                        "inverse-primary": "#4ae176",
+                        "secondary-fixed": "#dce2f7",
+                        "on-primary-fixed": "#002109",
+                        "on-secondary-container": "#5c6274",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#ff8e4d",
+                        "surface-bright": "#f8f9fb",
+                        "on-error-container": "#93000a",
+                        "secondary": "#575e70",
+                        "outline-variant": "#bccbb9",
+                        "surface-dim": "#d9dadc",
+                        "secondary-container": "#d9dff5",
+                        "on-secondary": "#ffffff",
+                        "primary": "#006e2f",
+                        "background": "#f8f9fb",
+                        "primary-fixed-dim": "#4ae176",
+                        "surface-tint": "#006e2f",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f6",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "64px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            color: #111827;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+    <!-- TopAppBar -->
+    <header
+        class="w-full top-0 sticky z-50 bg-surface dark:bg-background shadow-sm flex justify-between items-center px-gutter py-md">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                style="font-size: 28px;">eco</span>
+            <span
+                class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">EcoTrack</span>
+        </div>
+        <div class="active:opacity-80 transition-opacity">
+            <div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-primary-container"
+                data-alt="A professional close-up headshot of a friendly young man with short dark hair, wearing a casual linen shirt. The lighting is soft and natural, suggesting an outdoor garden setting with blurred greenery in the background. The overall aesthetic is clean, warm, and approachable, fitting a sustainability-focused app."
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTwexmhUIlnMIuZW1zHVFLw-XswHx5Ciev5dzCoRGJMk8jmEvpuQo0d_YAr86DQsqn0ExC7yRQXFQ_yHovmpBlaXYQSDtzgl-rPbo_ce4lPDo4d9Hi3wKhbeg3ViOSoTY0ssfly5cjUcz7wIO2vmOP1CsAMn-0CICY9ToY0_fRzhh16Jmk12yVszKmOGxbuQbdiarPSKrLDVaFMNTmwpd0r-2MVZAVqOQOZODkGt2laVZTCdmA6BPjuph-IhTHstTwWGiU_5KciRo')">
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 px-md pt-lg pb-32">
+        <!-- Header & Welcome -->
+        <section class="mb-xl">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile mb-sm">Good evening, Alex</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-lg">Ready to save some delicious food today?
+            </p>
+            <!-- Search Bar -->
+            <div class="relative group">
+                <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none font-body-md shadow-sm"
+                    placeholder="Search for restaurants or cuisine" type="text" />
+            </div>
+        </section>
+        <!-- Stats Overview (Bento Style) -->
+        <section class="grid grid-cols-2 gap-md mb-xl">
+            <div class="bg-primary-container/10 p-lg rounded-xl shadow-sm border border-primary-container/20">
+                <span class="material-symbols-outlined text-primary mb-sm">savings</span>
+                <p class="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-xs">Saved Today</p>
+                <p class="font-headline-sm text-headline-sm text-on-primary-container">$24.50</p>
+            </div>
+            <div class="bg-tertiary-container/10 p-lg rounded-xl shadow-sm border border-tertiary-container/20">
+                <span class="material-symbols-outlined text-tertiary mb-sm">co2</span>
+                <p class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider mb-xs">CO2 Offset</p>
+                <p class="font-headline-sm text-headline-sm text-on-tertiary-container">1.2 kg</p>
+            </div>
+        </section>
+        <!-- Last Minute Deals -->
+        <section>
+            <div class="flex justify-between items-end mb-lg">
+                <h2 class="font-headline-sm text-headline-sm">Last Minute Deals</h2>
+                <button class="font-label-md text-label-md text-primary font-bold">See all</button>
+            </div>
+            <!-- Horizontal Scroll Cards -->
+            <div class="flex gap-md overflow-x-auto no-scrollbar pb-4 -mx-md px-md">
+                <!-- Card 1: Sushi -->
+                <div
+                    class="min-w-[280px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col border border-surface-variant group">
+                    <div class="h-40 w-full bg-cover bg-center relative"
+                        data-alt="A vibrant and professional flat-lay photo of a premium sushi platter featuring fresh salmon nigiri, tuna rolls, and avocado maki. The food is arranged artistically on a dark slate plate with ginger and wasabi. The lighting is crisp and high-contrast, emphasizing the freshness of the fish. Minimalism meets culinary excellence in this high-end food photography."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSv3fdUhZMrP6q8YnnQQStLTEaGOSr9Gi29FgRR7Y357X25DZSdUqOtc3g2PructyTZZov32mCf8Li3xpKt1vmjR4r9rNelaTXulsqLWaW_g42Kz2d-LCO2CN_zVnyclYxKbMWD1zHX8A8aMUC2ETvddcwUNqQRFlEx33tBp9cYMb4ip6R1YIR5URck4Hv-PmXpq6crZRcHxAmd95JpWBPU8mOk5w_3MEprZsz9wNZ32-MBoR-Ud7Scg1jnufPWAZoe_KPQP91cHk')">
+                        <div
+                            class="absolute top-3 left-3 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full shadow-md">
+                            -60% OFF
+                        </div>
+                    </div>
+                    <div class="p-lg flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-headline-sm text-headline-sm">Sakura Zen Sushi</h3>
+                            <div class="flex items-center gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span>
+                                <span class="font-label-sm text-label-sm">0.5 mi</span>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Chef's Daily Selection
+                            Platter</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-on-surface-variant line-through font-label-sm text-label-sm">$32.00</span>
+                                <span class="text-primary font-bold font-headline-sm text-headline-sm">$12.80</span>
+                            </div>
+                            <button
+                                class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-lg active:scale-95 transition-transform">
+                                Reserve Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Bakery -->
+                <div
+                    class="min-w-[280px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col border border-surface-variant">
+                    <div class="h-40 w-full bg-cover bg-center relative"
+                        data-alt="A warm, golden-hour photograph of artisanal pastries including flaky croissants, pain au chocolat, and fruit danishes piled elegantly in a wicker basket. Dustings of powdered sugar catch the soft, warm light of a Parisian-style bakery. The image evokes a sense of comfort, high-quality baking, and fresh morning treats in a professional minimalist aesthetic."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFmJFYhYiKciD5KVz3fidNP7b9b0qgnrbSdIqyChQO2n8dc1NNozTL1IrjEpIh5zprJ07Qg913SUs911nS7XQMTZxmVtUbaFM2QQZ-_TTifWQk4OPKAn3c-wsvtDnceIqCR0aDRK8tpBMf_YcwPlfh9eAgk3cDx7I1qcEHk26byRvvnOhiRirqk4HRn1bdr2F5_fn5LHw8qwmHPhRl8Kl6MP19-X_hq1UWPziK_itdPiWtf8Ue5bkC4nJnmgp6YqVBJCMz0OlQ-iY')">
+                        <div
+                            class="absolute top-3 left-3 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full shadow-md">
+                            -75% OFF
+                        </div>
+                    </div>
+                    <div class="p-lg flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-headline-sm text-headline-sm">The Golden Crust</h3>
+                            <div class="flex items-center gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span>
+                                <span class="font-label-sm text-label-sm">0.8 mi</span>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Artisanal Pastry Surprise Box
+                        </p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-on-surface-variant line-through font-label-sm text-label-sm">$18.00</span>
+                                <span class="text-primary font-bold font-headline-sm text-headline-sm">$4.50</span>
+                            </div>
+                            <button
+                                class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-lg active:scale-95 transition-transform">
+                                Reserve Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Salads -->
+                <div
+                    class="min-w-[280px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col border border-surface-variant">
+                    <div class="h-40 w-full bg-cover bg-center relative"
+                        data-alt="A bright, high-key photograph of a gourmet Mediterranean salad bowl with quinoa, roasted chickpeas, feta cheese, and vibrant kale. The lighting is clean and professional, emphasizing the green and earthy tones. The salad is presented in a modern ceramic bowl on a clean white marble surface, embodying health, freshness, and sustainable eating."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAT4EU0c7fSsd6iZP966dPjuCl4Tz4RsIsHClUyyALIxE_kl0hR8jDRD9PXWyobhLCl65Xq_rft9N90nrFvxvIWurhAIbelSTthwy0-AODL78ZhQj46Pf8q3efP_UxIiS0Iab1U6vT5lCIDvslwYCoiAXsrIxojQGo1bHSZZ2FtZBBv-NtFk-CdV3F_17_kxn0CuGI-Sl-ebDOEFHWtUtekdXoixbpj0adJw-RyySjC7wqdC6OsuXVwcfx4nZxMtgn7ggchAItQxHc')">
+                        <div
+                            class="absolute top-3 left-3 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full shadow-md">
+                            -50% OFF
+                        </div>
+                    </div>
+                    <div class="p-lg flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-headline-sm text-headline-sm">Green Leaf Deli</h3>
+                            <div class="flex items-center gap-1 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span>
+                                <span class="font-label-sm text-label-sm">1.2 mi</span>
+                            </div>
+                        </div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Vegan Power Bowl (Large)</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-on-surface-variant line-through font-label-sm text-label-sm">$15.50</span>
+                                <span class="text-primary font-bold font-headline-sm text-headline-sm">$7.75</span>
+                            </div>
+                            <button
+                                class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-lg active:scale-95 transition-transform">
+                                Reserve Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Nearby Discoveries -->
+        <section class="mt-xl">
+            <h2 class="font-headline-sm text-headline-sm mb-lg">Explore Nearby</h2>
+            <div class="space-y-md">
+                <!-- List Item 1 -->
+                <div
+                    class="bg-surface-container-lowest p-md rounded-xl flex items-center gap-md shadow-sm border border-surface-variant active:bg-surface-container-high transition-colors">
+                    <div class="w-16 h-16 rounded-lg bg-cover bg-center flex-shrink-0"
+                        data-alt="Macro photo of fresh organic fruits and vegetables in a rustic wooden crate. Bright colors of red peppers, green apples, and orange carrots. Studio lighting, professional food photography, minimalist background."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGBZuRswIdUnNMJqk8g8UVEGf7I_YOzoaqc6sKViSlYpHfd8aL0iweXuSiAExuphThQW_rUUHBBYqNQtMikaLzA2uFYYjH6cFNDqwUhitBpaXRm43vgAGSBs6HY9SWyRG9VaiV-3nBVZmWeLPuQV18I8x8oFfl7jBgCouJ2VyaS2caHVcdnwg5GSIS2cR6-tYpyVDhw744D9sZWphOApbDs_tegWUFtIFvwugyMPbuFtVLqd31VVpbMDC_xJqgQGBiTXSAcipXbi4')">
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-label-md text-label-md">City Market Fresh</h4>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant">Produce Box • 0.3 mi</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-primary font-label-md text-label-md">$9.00</p>
+                        <p class="text-on-surface-variant line-through font-label-sm text-label-sm">$25.00</p>
+                    </div>
+                </div>
+                <!-- List Item 2 -->
+                <div
+                    class="bg-surface-container-lowest p-md rounded-xl flex items-center gap-md shadow-sm border border-surface-variant active:bg-surface-container-high transition-colors">
+                    <div class="w-16 h-16 rounded-lg bg-cover bg-center flex-shrink-0"
+                        data-alt="Close up of various artisanal cheeses and grapes on a wooden board. Soft ambient lighting, elegant and high-end deli feel. Professional food styling, neutral color palette."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoDgjbPTgjwxYmI2JgjvD1P3z6fnL9Gygh9Sylo9aCoUGgcR5PjAavXOD18eqjRvEC_CX2NGeSRrJWluqi-942fJ-e1FwlYpU5FtvPhjpXrmzl1tVxFGJ17OxVqki6BxXcmpV7I8ipX5h_4SgcEkOa31MnzXkSpAmQXNU5_z2yA9No7BZslsHrUhDMPj9ZVAdkELKeg1piQFPEGxcuulqxW118ro0Dp2-WIo8Q9LMZU-WAlyEhOQsv7JV0eUNZQD4qIps2S0wcEB4')">
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-label-md text-label-md">Boutique Fromage</h4>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant">Cheese Ends • 1.5 mi</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-primary font-label-md text-label-md">$14.00</p>
+                        <p class="text-on-surface-variant line-through font-label-sm text-label-sm">$40.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-container-lowest border-t border-surface-variant dark:border-outline-variant flex justify-around items-center h-16 px-sm">
+        <a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-1 scale-95 active:scale-90 transition-transform"
+            href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90"
+            href="#">
+            <span class="material-symbols-outlined">sell</span>
+            <span class="font-label-sm text-label-sm">Deals</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90"
+            href="#">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-label-sm text-label-sm">Orders</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-90"
+            href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+    </nav>
+    <script>
+        // Simple scroll interaction for cards
+        const scrollContainer = document.querySelector('.no-scrollbar');
+        let isDown = false;
+        let scrollLeft;
+        let startX;
+
+        scrollContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - scrollContainer.offsetLeft;
+            scrollLeft = scrollContainer.scrollLeft;
+        });
+        scrollContainer.addEventListener('mouseleave', () => isDown = false);
+        scrollContainer.addEventListener('mouseup', () => isDown = false);
+        scrollContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - scrollContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            scrollContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body>
+
+</html>
